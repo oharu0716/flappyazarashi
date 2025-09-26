@@ -1,5 +1,7 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameController : MonoBehaviour
 {
@@ -16,6 +18,8 @@ public class GameController : MonoBehaviour
 
     public AzarashiController azarashi;
     public GameObject blocks;
+    public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI stateText;
 
     void Start()
     {
@@ -50,6 +54,11 @@ public class GameController : MonoBehaviour
         //各オブジェクトを無効状態にする
         azarashi.SetSteerActive(false);
         blocks.SetActive(false);
+
+        scoreText.text = "Score : " + 0;
+
+        stateText.gameObject.SetActive(true);
+        stateText.text = "Ready";
     }
 
     void GameStart()
@@ -59,6 +68,10 @@ public class GameController : MonoBehaviour
         //各オブジェクトを有効にする
         azarashi.SetSteerActive(true);
         blocks.SetActive(true);
+
+        //ラベルを更新
+        stateText.gameObject.SetActive(false);
+        stateText.text = "";
 
         //最初の入力だけゲームコントローラーから渡す
         azarashi.Flap();
@@ -73,6 +86,10 @@ public class GameController : MonoBehaviour
 
         //全ScrollObjectのスクロール処理を無効にする
         foreach (ScrollObject so in scrollObjects) so.enabled = false;
+
+        //ラベルを更新
+        stateText.gameObject.SetActive(true);
+        stateText.text = "GameOver";
     }
 
     void Reload()
@@ -86,5 +103,6 @@ public class GameController : MonoBehaviour
     {
         score++;
         Debug.Log(score);
+        scoreText.text = "Score : " + score;
     }
 }

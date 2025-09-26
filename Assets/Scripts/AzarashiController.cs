@@ -78,6 +78,8 @@ public class AzarashiController : MonoBehaviour
     {
         if (isDead) return;
 
+        Camera.main.SendMessage("Clash");
+
         //何かにぶつかったら死亡フラグを立てる
         isDead = true;
     }
